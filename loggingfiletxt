@@ -1,0 +1,5 @@
+DEBUG:root:Debug message
+INFO:root:Program started
+WARNING:root:Low memory
+ERROR:root:File not found
+CRITICAL:root:System failure

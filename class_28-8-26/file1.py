@@ -76,14 +76,15 @@ with open("pythonfile1.txt", "r") as file:
 
 
 
+# students=["Mohan","Arya","shivu","vishwa"]
+# with open("Amrita_Student.txt","w") as file:
+#     print()
+#     for student in students:
+#         file.write(student+ "\n")
 
-with open("pythonfile1.txt","r") as file:
-    print()
-    print("\ninitial point : ",file.tell())
-    print("File.read :",file.read(5))
-    print("File.seek :",file.seek(file.tell()))
-    print("File.seek :",file.seek(8))
 
 # an MCA dept wnats to store student info such that as:
 # roll number, name, course, marks
 
+with open("AMrita_Student.txt","r") as file:
+    
