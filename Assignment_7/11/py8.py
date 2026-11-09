@@ -13,7 +13,29 @@ Output: ["((()))","(()())","(())()","()(())","()()()"]
 Example 2: 
 Input: n = 1 
 Output: ["()"] 
- 
+ '''
+
+# def generateParenthesis(n):
+#     result = []
+
+#     def backtrack(current, openCount, closeCount):
+#         if len(current) == 2 * n:
+#             result.append(current)
+#             return
+
+#         if openCount < n:
+#             backtrack(current + "(", openCount + 1, closeCount)
+
+#         if closeCount < openCount:
+#             backtrack(current + ")", openCount, closeCount + 1)
+
+#     backtrack("", 0, 0)
+#     return result
+
+# print(generateParenthesis(3))
+# print(generateParenthesis(1))
+
+'''
 37.	Spiral Matrix:  
 Given an m x n matrix, return 	 matrix 	. 
 Constraints: 
@@ -29,7 +51,51 @@ Example 2:
   
 Input: matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]] 
 Output: [1,2,3,4,8,12,11,10,9,5,6,7] 
- 
+'''
+# def spiralOrder(matrix):
+#     result = []
+
+#     top = 0
+#     bottom = len(matrix) - 1
+#     left = 0
+#     right = len(matrix[0]) - 1
+
+#     while top <= bottom and left <= right:
+
+#         for i in range(left, right + 1):
+#             result.append(matrix[top][i])
+#         top += 1
+
+#         for i in range(top, bottom + 1):
+#             result.append(matrix[i][right])
+#         right -= 1
+
+#         if top <= bottom:
+#             for i in range(right, left - 1, -1):
+#                 result.append(matrix[bottom][i])
+#             bottom -= 1
+
+#         if left <= right:
+#             for i in range(bottom, top - 1, -1):
+#                 result.append(matrix[i][left])
+#             left += 1
+
+#     return result
+
+# matrix = [[1,2,3],[4,5,6],[7,8,9]]
+# print(spiralOrder(matrix))
+
+# matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]
+# print(spiralOrder(matrix))
+
+
+
+
+
+
+
+
+'''
 38.	Container With Most Water 
 You are given an integer array height of length n. 
  	Each element represents a vertical line at position i   	The height of the line is height[i]  
@@ -75,7 +141,30 @@ Check another pair:
 	 	index (0,3) → heights (4,1)  
 width = 3 height = 1 area = 3 × 1 = 3 	 Much smaller than 16 
  Maximum area = 16 
- 
+ '''
+# def maxArea(height):
+#     left = 0
+#     right = len(height) - 1
+#     maximum = 0
+
+#     while left < right:
+#         width = right - left
+#         h = min(height[left], height[right])
+#         maximum = max(maximum, width * h)
+
+#         if height[left] < height[right]:
+#             left += 1
+#         else:
+#             right -= 1
+
+#     return maximum
+
+# print(maxArea([1,8,6,2,5,4,8,3,7]))
+# print(maxArea([1,1]))
+# print(maxArea([4,3,2,1,4]))
+
+'''
+
 39. Matrix Chain Multiplication  
 You are given a sequence of matrices: 	 
 Each matrix 	has dimensions: 	 
@@ -120,7 +209,62 @@ Step 2: (A1 × Result) → cost = 40×20×10 = 8000
 Step 3: (Result × A4) → cost = 40×10×30 = 12000 Total Cost: 6000 + 8000 + 12000 = 26000 Explanation: 
 We try all possible splits and pick the minimum cost 
 Dynamic Programming avoids recomputation 
- 
+'''
+
+#  def matrixChain(dims):
+#     n = len(dims) - 1
+
+#     dp = [[0] * n for _ in range(n)]
+#     split = [[0] * n for _ in range(n)]
+
+#     for length in range(2, n + 1):
+#         for i in range(n - length + 1):
+#             j = i + length - 1
+#             dp[i][j] = float('inf')
+
+#             for k in range(i, j):
+#                 cost = (
+#                     dp[i][k] +
+#                     dp[k + 1][j] +
+#                     dims[i] * dims[k + 1] * dims[j + 1]
+#                 )
+
+#                 if cost < dp[i][j]:
+#                     dp[i][j] = cost
+#                     split[i][j] = k
+
+#     def parenthesize(i, j):
+#         if i == j:
+#             return f"A{i + 1}"
+
+#         k = split[i][j]
+#         return "(" + parenthesize(i, k) + " × " + parenthesize(k + 1, j) + ")"
+
+#     def steps(i, j):
+#         if i == j:
+#             return
+
+#         k = split[i][j]
+
+#         steps(i, k)
+#         steps(k + 1, j)
+
+#         left = parenthesize(i, k)
+#         right = parenthesize(k + 1, j)
+
+#         print(f"{left} × {right} -> cost = {dims[i] * dims[k + 1] * dims[j + 1]}")
+
+#     print("Minimum Cost:", dp[0][n - 1])
+#     print("Optimal Parenthesization:", parenthesize(0, n - 1))
+#     print("Multiplication Sequence:")
+#     steps(0, n - 1)
+
+
+# matrixChain([10, 30, 5, 60])
+# matrixChain([40, 20, 30, 10, 30])
+
+
+'''
 40. Validate and complete a 9×9 Sudoku Board 
 You are given a partially filled 9 × 9 Sudoku board, where: 
 	 	Each cell contains:  
@@ -186,149 +330,41 @@ Example 2 (Invalid Case): Input: board =
 [".",".",".",".","8",".",".","7","9"]] 
 Output: Valid Sudoku: false 
 Reason: Duplicate '8' found in the top-left 3×3 sub-grid 
+'''
+def printBoard(board):
+    for i in range(9):
+        print(" ".join(board[i][:3]), "|",
+              " ".join(board[i][3:6]), "|",
+              " ".join(board[i][6:9]))
+
+        if i in [2, 5]:
+            print("-------------------------")
 
 
+board = [
+    ["5","3",".",".","7",".",".",".","."],
+    ["6",".",".","1","9","5",".",".","."],
+    [".","9","8",".",".",".",".","6","."],
+    ["8",".",".",".","6",".",".",".","3"],
+    ["4",".",".","8",".","3",".",".","1"],
+    ["7",".",".",".","2",".",".",".","6"],
+    [".","6",".",".",".",".","2","8","."],
+    [".",".",".","4","1","9",".",".","5"],
+    [".",".",".",".","8",".",".","7","9"]
+]
 
+valid, reason = validateSudoku(board)
 
+print("Valid Sudoku:", valid)
 
-
-def generateParenthesis(n):
-    result = []
-
-    def backtrack(current, openCount, closeCount):
-        if len(current) == 2 * n:
-            result.append(current)
-            return
-
-        if openCount < n:
-            backtrack(current + "(", openCount + 1, closeCount)
-
-        if closeCount < openCount:
-            backtrack(current + ")", openCount, closeCount + 1)
-
-    backtrack("", 0, 0)
-    return result
-
-print(generateParenthesis(3))
-print(generateParenthesis(1))
-
-
-
-
-def spiralOrder(matrix):
-    result = []
-
-    top = 0
-    bottom = len(matrix) - 1
-    left = 0
-    right = len(matrix[0]) - 1
-
-    while top <= bottom and left <= right:
-
-        for i in range(left, right + 1):
-            result.append(matrix[top][i])
-        top += 1
-
-        for i in range(top, bottom + 1):
-            result.append(matrix[i][right])
-        right -= 1
-
-        if top <= bottom:
-            for i in range(right, left - 1, -1):
-                result.append(matrix[bottom][i])
-            bottom -= 1
-
-        if left <= right:
-            for i in range(bottom, top - 1, -1):
-                result.append(matrix[i][left])
-            left += 1
-
-    return result
-
-matrix = [[1,2,3],[4,5,6],[7,8,9]]
-print(spiralOrder(matrix))
-
-matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]
-print(spiralOrder(matrix))
-
-
-
-def maxArea(height):
-    left = 0
-    right = len(height) - 1
-    maximum = 0
-
-    while left < right:
-        width = right - left
-        h = min(height[left], height[right])
-        maximum = max(maximum, width * h)
-
-        if height[left] < height[right]:
-            left += 1
-        else:
-            right -= 1
-
-    return maximum
-
-print(maxArea([1,8,6,2,5,4,8,3,7]))
-print(maxArea([1,1]))
-print(maxArea([4,3,2,1,4]))
-
-
-
-
-def matrixChain(dims):
-    n = len(dims) - 1
-
-    dp = [[0] * n for _ in range(n)]
-    split = [[0] * n for _ in range(n)]
-
-    for length in range(2, n + 1):
-        for i in range(n - length + 1):
-            j = i + length - 1
-            dp[i][j] = float('inf')
-
-            for k in range(i, j):
-                cost = (
-                    dp[i][k] +
-                    dp[k + 1][j] +
-                    dims[i] * dims[k + 1] * dims[j + 1]
-                )
-
-                if cost < dp[i][j]:
-                    dp[i][j] = cost
-                    split[i][j] = k
-
-    def parenthesize(i, j):
-        if i == j:
-            return f"A{i + 1}"
-
-        k = split[i][j]
-        return "(" + parenthesize(i, k) + " × " + parenthesize(k + 1, j) + ")"
-
-    def steps(i, j):
-        if i == j:
-            return
-
-        k = split[i][j]
-
-        steps(i, k)
-        steps(k + 1, j)
-
-        left = parenthesize(i, k)
-        right = parenthesize(k + 1, j)
-
-        print(f"{left} × {right} -> cost = {dims[i] * dims[k + 1] * dims[j + 1]}")
-
-    print("Minimum Cost:", dp[0][n - 1])
-    print("Optimal Parenthesization:", parenthesize(0, n - 1))
-    print("Multiplication Sequence:")
-    steps(0, n - 1)
-
-
-matrixChain([10, 30, 5, 60])
-matrixChain([40, 20, 30, 10, 30])
-
+if valid:
+    if solveSudoku(board):
+        print("Completed Sudoku:")
+        printBoard(board)
+    else:
+        print("No solution exists")
+else:
+    print("Reason:", reason)
 
 
 
@@ -390,40 +426,3 @@ def solveSudoku(board):
                 return False
 
     return True
-
-
-def printBoard(board):
-    for i in range(9):
-        print(" ".join(board[i][:3]), "|",
-              " ".join(board[i][3:6]), "|",
-              " ".join(board[i][6:9]))
-
-        if i in [2, 5]:
-            print("-------------------------")
-
-
-board = [
-    ["5","3",".",".","7",".",".",".","."],
-    ["6",".",".","1","9","5",".",".","."],
-    [".","9","8",".",".",".",".","6","."],
-    ["8",".",".",".","6",".",".",".","3"],
-    ["4",".",".","8",".","3",".",".","1"],
-    ["7",".",".",".","2",".",".",".","6"],
-    [".","6",".",".",".",".","2","8","."],
-    [".",".",".","4","1","9",".",".","5"],
-    [".",".",".",".","8",".",".","7","9"]
-]
-
-valid, reason = validateSudoku(board)
-
-print("Valid Sudoku:", valid)
-
-if valid:
-    if solveSudoku(board):
-        print("Completed Sudoku:")
-        printBoard(board)
-    else:
-        print("No solution exists")
-else:
-    print("Reason:", reason)
-''' 

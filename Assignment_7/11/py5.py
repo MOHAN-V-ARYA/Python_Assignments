@@ -19,7 +19,20 @@ Example 3:
 Input: n = 2147483645 Output: 30 
 Explanation: 
 The input binary string 1111111111111111111111111111101 has a total of thirty set bits. 
-  
+ ''' 
+
+# def hammingWeight(n):
+#     count = 0
+#     while n:
+#         n = n & (n - 1)
+#         count += 1
+#     return count
+
+# n = 128
+# print(hammingWeight(n))
+
+
+'''
 22. Midpoint of Line Segment 
 You are given the coordinates of two endpoints of a line segment: (x₁, y₁) and (x₂, y₂). Your task is to compute the midpoint of the line segment. Return the midpoint as a pair of coordinates (mx, my). 
 Constraints: 
@@ -48,7 +61,19 @@ Point 2: (2,0)
 Output: (0,2) Explanation: 
 mx = (-2 + 2)/2 = 0 
 my = (4 + 0)/2 = 2 
-  
+'''
+
+# def midpoint(x1, y1, x2, y2):
+#     mx = (x1 + x2) / 2
+#     my = (y1 + y2) / 2
+#     return (mx, my)
+
+# print(midpoint(0, 0, 4, 4))
+# print(midpoint(1, 3, 5, 7))
+# print(midpoint(-2, 4, 2, 0))
+
+
+'''
 23. Sum of Cubes in a Given Range 
 You are given two integers a and b representing a range. 
 Your task is to compute the sum of cubes of all integers from a to b (inclusive). 
@@ -82,7 +107,20 @@ Example 3:
 Input: 5 5 
 Output: 125 
 Explanation: Only one number:53 =125 
- 
+'''
+
+# def sumOfCubes(a, b):
+#     def cubeSum(n):
+#         return (n * (n + 1) // 2) ** 2
+
+#     return cubeSum(b) - cubeSum(a - 1)
+
+# a = 4
+# b = 9
+# print(sumOfCubes(a, b)
+
+
+'''
 24. Closest Pair of Points 
 You are given a list of n points in a 2D plane, where each point is represented as (x, y). 
 Your task is to determine the minimum Euclidean distance between any two distinct points. Return the minimum distance between any pair of points. 
@@ -116,60 +154,7 @@ Distances:
 (3,4) to (6,8) → 5 
 (0,0) to (6,8) → 10 
 Minimum distance = 5. 
- 
-25. Count Trailing Zeros in Binary:  
-Trailing zeros are counted from the rightmost side until the first ‘1’ appears. 
- 
-Example 1: 
-Input: n = 8 
-Output: 3 Binary: 1000 
-Explanation: 
-Binary: 1000 → three zeros after last ‘1’. 
- 
-Example 2: 
-Input: n = 12 
-Output: 2 Binary: 1100 
-Explanation: 
-Binary: 1100 → two trailing zeros. 
-
-
-
-def hammingWeight(n):
-    count = 0
-    while n:
-        n = n & (n - 1)
-        count += 1
-    return count
-
-n = 11
-print(hammingWeight(n))
-
-
-
-
-def midpoint(x1, y1, x2, y2):
-    mx = (x1 + x2) / 2
-    my = (y1 + y2) / 2
-    return (mx, my)
-
-print(midpoint(0, 0, 4, 4))
-print(midpoint(1, 3, 5, 7))
-print(midpoint(-2, 4, 2, 0))
-
-
-
-def sumOfCubes(a, b):
-    def cubeSum(n):
-        return (n * (n + 1) // 2) ** 2
-
-    return cubeSum(b) - cubeSum(a - 1)
-
-a = 4
-b = 9
-print(sumOfCubes(a, b))
-
-
-
+'''
 
 import math
 
@@ -217,15 +202,32 @@ print(closestPair(points))
 
 
 
-def trailingZeros(n):
-    count = 0
 
-    while n > 0 and n % 2 == 0:
-        count += 1
-        n //= 2
+'''
+25. Count Trailing Zeros in Binary:  
+Trailing zeros are counted from the rightmost side until the first ‘1’ appears. 
+ 
+Example 1: 
+Input: n = 8 
+Output: 3 Binary: 1000 
+Explanation: 
+Binary: 1000 → three zeros after last ‘1’. 
+ 
+Example 2: 
+Input: n = 12 
+Output: 2 Binary: 1100 
+Explanation: 
+Binary: 1100 → two trailing zeros. 
+'''
 
-    return count
+# def trailingZeros(n):
+#     count = 0
 
-print(trailingZeros(8))
-print(trailingZeros(12))
-''' 
+#     while n > 0 and n % 2 == 0:
+#         count += 1
+#         n //= 2
+
+#     return count
+
+# print(trailingZeros(8))
+# print(trailingZeros(12))

@@ -22,7 +22,22 @@ Unique Elements: None Sum: 0 Explanation:
 	 	No element appears exactly once  
 	 	All elements are repeated  
 Sum = 0 
- 
+'''
+
+# from collections import Counter
+
+# def sumOfUnique(nums):
+#     freq = Counter(nums)
+#     unique = [num for num in nums if freq[num] == 1]
+
+#     print("Unique Elements:", *unique if unique else ["None"])
+#     print("Sum:", sum(unique))
+
+# sumOfUnique([1, 3, 2, 3, 2, 4])
+
+
+
+'''
 27.	Invert Binary Tree: Given the root of a binary tree, invert the tree, and return 	. 
  Constraints: 
 	 	The number of nodes in the tree is in the range [0, 100]. 
@@ -80,7 +95,59 @@ Compare characters:  	s → r, a, t   	t → c, a, r
  Character 'c' is extra 
  Not the same set of characters 
  Hence, not an anagram 
- 
+'''
+
+
+
+# class Node:
+#     def __init__(self, val):
+#         self.val = val
+#         self.left = None
+#         self.right = None
+
+# def invertTree(root):
+#     if root is None:
+#         return None
+
+#     root.left, root.right = root.right, root.left
+
+#     invertTree(root.left)
+#     invertTree(root.right)
+
+#     return root
+
+# def levelOrder(root):
+#     if root is None:
+#         return []
+
+#     queue = [root]
+#     result = []
+
+#     while queue:
+#         node = queue.pop(0)
+#         result.append(node.val)
+
+#         if node.left:
+#             queue.append(node.left)
+#         if node.right:
+#             queue.append(node.right)
+
+#     return result
+
+# root = Node(4)
+# root.left = Node(2)
+# root.right = Node(7)
+# root.left.left = Node(1)
+# root.left.right = Node(3)
+# root.right.left = Node(6)
+# root.right.right = Node(9)
+
+# invertTree(root)
+# print(levelOrder(root))
+
+
+
+'''
 29. Happy Number:  
 Write a program to determine if a number n is happy. 
 A happy number is a number defined by the following process: 
@@ -102,7 +169,45 @@ Output: true Explanation:
 Example 2: 
 Input: n = 2 
 Output: false 
- 
+'''
+
+
+
+# from collections import Counter
+
+# def isAnagram(s, t):
+#     return Counter(s) == Counter(t)
+
+# print(isAnagram("anagram", "nagaram"))
+# print(isAnagram("rat", "car"))
+
+
+# def isHappy(n):
+#     seen = set()
+
+#     while n != 1:
+#         if n in seen:
+#             return False
+
+#         seen.add(n)
+#         total = 0
+
+#         while n > 0:
+#             digit = n % 10
+#             total += digit * digit
+#             n //= 10
+
+#         n = total
+
+#     return True
+
+# print(isHappy(19))
+# print(isHappy(2))
+
+
+
+
+'''
 30.	Set Matrix Zeroes: Given an m x n integer matrix, if an element is 0, set its entire row and column to 0's. You must do it in place. 
  Constraints: 
  	m == matrix.length  	n == matrix[0].length 
@@ -118,132 +223,35 @@ Example 2:
   
 Input: matrix = [[0,1,2,0],[3,4,5,2],[1,3,1,5]] 
 Output: [[0,0,0,0],[0,4,5,0],[0,3,1,0]] 
+'''
 
+# def setZeroes(matrix):
+#     rows = len(matrix)
+#     cols = len(matrix[0])
 
+#     firstRow = any(matrix[0][j] == 0 for j in range(cols))
+#     firstCol = any(matrix[i][0] == 0 for i in range(rows))
 
-from collections import Counter
+#     for i in range(1, rows):
+#         for j in range(1, cols):
+#             if matrix[i][j] == 0:
+#                 matrix[i][0] = 0
+#                 matrix[0][j] = 0
 
-def sumOfUnique(nums):
-    freq = Counter(nums)
-    unique = [num for num in nums if freq[num] == 1]
+#     for i in range(1, rows):
+#         for j in range(1, cols):
+#             if matrix[i][0] == 0 or matrix[0][j] == 0:
+#                 matrix[i][j] = 0
 
-    print("Unique Elements:", *unique if unique else ["None"])
-    print("Sum:", sum(unique))
+#     if firstRow:
+#         for j in range(cols):
+#             matrix[0][j] = 0
 
-sumOfUnique([1, 3, 2, 3, 2, 4])
+#     if firstCol:
+#         for i in range(rows):
+#             matrix[i][0] = 0
 
+#     return matrix
 
-class Node:
-    def __init__(self, val):
-        self.val = val
-        self.left = None
-        self.right = None
-
-def invertTree(root):
-    if root is None:
-        return None
-
-    root.left, root.right = root.right, root.left
-
-    invertTree(root.left)
-    invertTree(root.right)
-
-    return root
-
-def levelOrder(root):
-    if root is None:
-        return []
-
-    queue = [root]
-    result = []
-
-    while queue:
-        node = queue.pop(0)
-        result.append(node.val)
-
-        if node.left:
-            queue.append(node.left)
-        if node.right:
-            queue.append(node.right)
-
-    return result
-
-root = Node(4)
-root.left = Node(2)
-root.right = Node(7)
-root.left.left = Node(1)
-root.left.right = Node(3)
-root.right.left = Node(6)
-root.right.right = Node(9)
-
-invertTree(root)
-print(levelOrder(root))
-
-
-
-from collections import Counter
-
-def isAnagram(s, t):
-    return Counter(s) == Counter(t)
-
-print(isAnagram("anagram", "nagaram"))
-print(isAnagram("rat", "car"))
-
-
-def isHappy(n):
-    seen = set()
-
-    while n != 1:
-        if n in seen:
-            return False
-
-        seen.add(n)
-        total = 0
-
-        while n > 0:
-            digit = n % 10
-            total += digit * digit
-            n //= 10
-
-        n = total
-
-    return True
-
-print(isHappy(19))
-print(isHappy(2))
-
-
-
-
-
-def setZeroes(matrix):
-    rows = len(matrix)
-    cols = len(matrix[0])
-
-    firstRow = any(matrix[0][j] == 0 for j in range(cols))
-    firstCol = any(matrix[i][0] == 0 for i in range(rows))
-
-    for i in range(1, rows):
-        for j in range(1, cols):
-            if matrix[i][j] == 0:
-                matrix[i][0] = 0
-                matrix[0][j] = 0
-
-    for i in range(1, rows):
-        for j in range(1, cols):
-            if matrix[i][0] == 0 or matrix[0][j] == 0:
-                matrix[i][j] = 0
-
-    if firstRow:
-        for j in range(cols):
-            matrix[0][j] = 0
-
-    if firstCol:
-        for i in range(rows):
-            matrix[i][0] = 0
-
-    return matrix
-
-matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]
-print(setZeroes(matrix))
-''' 
+# matrix = [[1, 1, 1], [1, 0, 1], [1, 1, 1]]
+# print(setZeroes(matrix))

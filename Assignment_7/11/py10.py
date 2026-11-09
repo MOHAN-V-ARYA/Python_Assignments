@@ -26,7 +26,26 @@ Input:
 target = "abcdef" reference = "xyz" Output: 
 "abcdef" Explanation: 
 No characters from the reference string are present in the target string, so the original string remains unchanged. 
- 
+'''
+
+
+def filterCharacters(target, reference):
+    ref = set(reference)
+    result = ""
+
+    for ch in target:
+        if ch not in ref:
+            result += ch
+
+    return result
+
+print(filterCharacters("programming", "grm"))
+print(filterCharacters("hello world", "lo"))
+print(filterCharacters("abcdef", "xyz"))
+
+
+
+'''
 47. Sum of Odd Numbers in a List 
 You are given a list of integers containing both odd and even numbers. Your task is to calculate the sum of all odd numbers present in the list. 
 Write a Python program to find the sum of all odd numbers in the given list using the following approaches: 
@@ -55,7 +74,23 @@ Input:
 nums = [2, 4, 6, 8] 
 Output: 0 
 Explanation: The list does not contain any odd numbers. Therefore, the sum is 0. 
- 
+'''
+
+def sumOdd(nums):
+    total = 0
+
+    for num in nums:
+        if num % 2 != 0:
+            total += num
+
+    return total
+
+print(sumOdd([1, 2, 3, 4, 5, 6]))
+
+
+
+
+'''
 48. Palindrome Number Using a Decorator Function 
 A decorator is a function that takes another function as an argument and extends its functionality without modifying its original code. 
 Write a Python program to check whether a given integer is a palindrome number using a decorator function. 
@@ -75,7 +110,29 @@ Input:
 num = 1234 Output: 
 1234 is Not a Palindrome 
 Explanation: The reverse of 1234 is 4321. Since the original number and its reverse are different, it is not a palindrome. 
- 
+'''
+
+def palindromeDecorator(func):
+    def wrapper(num):
+        reverse = int(str(num)[::-1])
+
+        if num == reverse:
+            print(num, "is a Palindrome")
+        else:
+            print(num, "is Not a Palindrome")
+
+        return func(num)
+
+    return wrapper
+
+@palindromeDecorator
+def checkPalindrome(num):
+    return num
+
+checkPalindrome(121)
+checkPalindrome(1234)
+
+'''
 49. Cumulative Average Using a Closure Function in Python 
 A closure is a function that remembers and accesses variables from its enclosing function even after the enclosing function has finished execution. 
 Write a Python program to calculate the cumulative average of numbers entered by the user one by one using a closure function. 
@@ -118,7 +175,28 @@ Cumulative Average: 5.0
 Cumulative Average: 10.0 
 Cumulative Average: 15.0 
 Note: The solution must use a closure function and the list append() method. 
- 
+'''
+
+def cumulativeAverage():
+    numbers = []
+
+    def calculate(num):
+        numbers.append(num)
+        return sum(numbers) / len(numbers)
+
+    return calculate
+
+average = cumulativeAverage()
+
+print("Cumulative Average:", average(10))
+print("Cumulative Average:", average(20))
+print("Cumulative Average:", average(30))
+print("Cumulative Average:", average(40))
+
+
+
+
+'''
 50.	Remove Elements Greater Than 20 Using Decorator and Filter Problem Statement: 
 Given a list of integers [5, 10, 23, 40, 8], write a Python program to remove all elements whose values are greater than 20 and return the filtered list. 
 Implement the solution using a decorator function and Python's built-in filter() function. 
@@ -142,80 +220,7 @@ Explanation:
 	 	40 > 20 → Removed 
 	 	8 ≤ 20 → Retained 
 The resulting list is [5, 10, 8]. 
-
-
-
-
-def filterCharacters(target, reference):
-    ref = set(reference)
-    result = ""
-
-    for ch in target:
-        if ch not in ref:
-            result += ch
-
-    return result
-
-print(filterCharacters("programming", "grm"))
-print(filterCharacters("hello world", "lo"))
-print(filterCharacters("abcdef", "xyz"))
-
-
-
-def sumOdd(nums):
-    total = 0
-
-    for num in nums:
-        if num % 2 != 0:
-            total += num
-
-    return total
-
-print(sumOdd([1, 2, 3, 4, 5, 6]))
-
-
-
-def palindromeDecorator(func):
-    def wrapper(num):
-        reverse = int(str(num)[::-1])
-
-        if num == reverse:
-            print(num, "is a Palindrome")
-        else:
-            print(num, "is Not a Palindrome")
-
-        return func(num)
-
-    return wrapper
-
-@palindromeDecorator
-def checkPalindrome(num):
-    return num
-
-checkPalindrome(121)
-checkPalindrome(1234)
-
-
-
-def cumulativeAverage():
-    numbers = []
-
-    def calculate(num):
-        numbers.append(num)
-        return sum(numbers) / len(numbers)
-
-    return calculate
-
-average = cumulativeAverage()
-
-print("Cumulative Average:", average(10))
-print("Cumulative Average:", average(20))
-print("Cumulative Average:", average(30))
-print("Cumulative Average:", average(40))
-
-
-
-
+'''
 
 def filterDecorator(func):
     def wrapper(nums):
@@ -230,6 +235,3 @@ def removeElements(nums):
 nums = [5, 10, 23, 40, 8]
 
 print(removeElements(nums))
-
-
-'''

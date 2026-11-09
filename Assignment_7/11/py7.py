@@ -31,7 +31,47 @@ Step 2: Compute probabilities
  
 Step 3: Most frequent category 
 Face cards = highest frequency 
- 
+'''
+
+# def cardProbability(cards):
+#     total = len(cards)
+
+#     ace = 0
+#     face = 0
+#     red = 0
+#     black = 0
+
+#     for card in cards:
+#         rank = card[:-1]
+#         suit = card[-1]
+
+#         if rank == "A":
+#             ace += 1
+
+#         if rank in ["J", "Q", "K"]:
+#             face += 1
+
+#         if suit in ["H", "D"]:
+#             red += 1
+#         else:
+#             black += 1
+
+#     print("P(Ace) =", ace / total)
+#     print("P(Face) =", face / total)
+#     print("P(Red) =", red / total)
+
+#     categories = {"Ace": ace, "Face": face, "Red": red}
+#     mostFrequent = max(categories, key=categories.get)
+
+#     print("Most Frequent Category:", mostFrequent)
+#     print("P(Black) =", black / total)
+
+# cards = ["AH", "10D", "KC", "QS", "2H", "JD", "7C", "KH"]
+# cardProbability(cards)
+
+
+
+'''
 32. Toggle K-th Bit:  
 XOR flips the selected bit. 
  
@@ -47,7 +87,17 @@ Input: n = 4, k = 2
 Output: 0 Explanation: 
 4 → 100 
 Toggle bit2 → 000 = 0 
- 
+'''
+
+
+# def toggleBit(n, k):
+#     return n ^ (1 << k)
+
+# print(toggleBit(5, 1))
+# print(toggleBit(4, 2))
+
+
+'''
 33. Plus One:  
 You are given a large integer represented as an integer array digits, where each digits[i] is the ith digit of the integer. The digits are ordered from most significant to least significant in left-to-right order. The large integer does not contain any leading 0's. 
 Increment the large integer by one and return 	. 
@@ -74,7 +124,25 @@ Output: [1,0]
 Explanation: The array represents the integer 9. 
 Incrementing by one gives 9 + 1 = 10. 
 Thus, the result should be [1,0]. 
-  
+'''
+
+
+def plusOne(digits):
+    for i in range(len(digits) - 1, -1, -1):
+        if digits[i] < 9:
+            digits[i] += 1
+            return digits
+
+        digits[i] = 0
+
+    return [1] + digits
+
+print(plusOne([1, 2, 3]))
+print(plusOne([4, 3, 2, 1]))
+print(plusOne([9]))
+
+
+'''
 34. String Transformation with Given Substring You are given: 
 	 	A string s consisting of lowercase English letters  
  	A substring sub which is guaranteed to be a contiguous part of s  You must perform the following operation: 
@@ -105,7 +173,25 @@ Example 3:
 Input: 
 s = "apple"   sub = "a" Output: zpple Explanation:  	a → z 
 Only first character changes 
- 
+ '''
+
+def transformString(s, sub):
+    start = s.index(sub)
+    result = list(s)
+
+    for i in range(start, start + len(sub)):
+        result[i] = chr((ord(result[i]) - ord('a') - 1) % 26 + ord('a'))
+
+    return "".join(result)
+
+print(transformString("hackerrank", "hack"))
+print(transformString("programming", "gram"))
+print(transformString("apple", "a"))
+
+
+
+
+ '''
 35. Trapping Rain Water  
 You are given an array height of n non-negative integers where: 
 	 	Each value represents the height of a bar  
@@ -155,110 +241,30 @@ Key Observation
 Example 2 
 Input: height = [4,2,0,3,2,5] 
 Output: 9
+'''
 
+# def trap(height):
+#     left = 0
+#     right = len(height) - 1
+#     leftMax = 0
+#     rightMax = 0
+#     water = 0
 
-def cardProbability(cards):
-    total = len(cards)
+#     while left < right:
+#         if height[left] < height[right]:
+#             if height[left] >= leftMax:
+#                 leftMax = height[left]
+#             else:
+#                 water += leftMax - height[left]
+#             left += 1
+#         else:
+#             if height[right] >= rightMax:
+#                 rightMax = height[right]
+#             else:
+#                 water += rightMax - height[right]
+#             right -= 1
 
-    ace = 0
-    face = 0
-    red = 0
-    black = 0
+#     return water
 
-    for card in cards:
-        rank = card[:-1]
-        suit = card[-1]
-
-        if rank == "A":
-            ace += 1
-
-        if rank in ["J", "Q", "K"]:
-            face += 1
-
-        if suit in ["H", "D"]:
-            red += 1
-        else:
-            black += 1
-
-    print("P(Ace) =", ace / total)
-    print("P(Face) =", face / total)
-    print("P(Red) =", red / total)
-
-    categories = {"Ace": ace, "Face": face, "Red": red}
-    mostFrequent = max(categories, key=categories.get)
-
-    print("Most Frequent Category:", mostFrequent)
-    print("P(Black) =", black / total)
-
-cards = ["AH", "10D", "KC", "QS", "2H", "JD", "7C", "KH"]
-cardProbability(cards)
-
-
-def toggleBit(n, k):
-    return n ^ (1 << k)
-
-print(toggleBit(5, 1))
-print(toggleBit(4, 2))
-
-
-
-def plusOne(digits):
-    for i in range(len(digits) - 1, -1, -1):
-        if digits[i] < 9:
-            digits[i] += 1
-            return digits
-
-        digits[i] = 0
-
-    return [1] + digits
-
-print(plusOne([1, 2, 3]))
-print(plusOne([4, 3, 2, 1]))
-print(plusOne([9]))
-
-
-
-
-def transformString(s, sub):
-    start = s.index(sub)
-    result = list(s)
-
-    for i in range(start, start + len(sub)):
-        result[i] = chr((ord(result[i]) - ord('a') - 1) % 26 + ord('a'))
-
-    return "".join(result)
-
-print(transformString("hackerrank", "hack"))
-print(transformString("programming", "gram"))
-print(transformString("apple", "a"))
-
-
-
-def trap(height):
-    left = 0
-    right = len(height) - 1
-    leftMax = 0
-    rightMax = 0
-    water = 0
-
-    while left < right:
-        if height[left] < height[right]:
-            if height[left] >= leftMax:
-                leftMax = height[left]
-            else:
-                water += leftMax - height[left]
-            left += 1
-        else:
-            if height[right] >= rightMax:
-                rightMax = height[right]
-            else:
-                water += rightMax - height[right]
-            right -= 1
-
-    return water
-
-print(trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]))
-print(trap([4, 2, 0, 3, 2, 5]))
-
-
-''' 
+# print(trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]))
+# print(trap([4, 2, 0, 3, 2, 5]))
