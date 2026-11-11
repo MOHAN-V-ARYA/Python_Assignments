@@ -1,0 +1,76 @@
+2026-09-08 10:52:59,388 - DEBUG - Program started
+2026-09-08 10:52:59,389 - INFO - Student data loaded
+2026-09-08 10:52:59,389 - WARNING - Low attendance
+2026-09-08 10:52:59,389 - ERROR - Unable to open file
+2026-09-08 10:54:05,929 - DEBUG - Program started
+2026-09-08 10:54:05,930 - INFO - Student data loaded
+2026-09-08 10:54:05,931 - WARNING - Low attendance
+2026-09-08 10:54:05,931 - ERROR - Unable to open file
+2026-09-08 10:58:09,559 - DEBUG - Using selector: SelectSelector
+2026-09-08 10:58:09,563 - ERROR - No such comm target registered: jupyter.widget.control
+2026-09-08 10:58:09,565 - WARNING - No such comm: bfc7c0e7-dca0-4a19-836c-009506456dd3
+2026-09-08 10:58:09,575 - DEBUG - Current comms: []
+2026-09-08 11:01:31,857 - DEBUG - Using selector: SelectSelector
+2026-09-08 11:01:31,919 - ERROR - No such comm target registered: jupyter.widget.control
+2026-09-08 11:01:31,972 - WARNING - No such comm: d7378de6-5d25-45b6-ac5a-b65f87248b57
+2026-09-08 11:01:31,975 - DEBUG - Current comms: []
+2026-09-08 11:06:13,079 - DEBUG - Using selector: SelectSelector
+2026-09-08 11:06:13,128 - ERROR - No such comm target registered: jupyter.widget.control
+2026-09-08 11:06:13,140 - WARNING - No such comm: 9b743197-98d6-4140-b0a2-c1fa6170604e
+2026-09-08 11:06:13,140 - DEBUG - Current comms: []
+2026-09-08 11:15:56,711 - DEBUG - Using selector: SelectSelector
+2026-09-08 11:15:56,715 - ERROR - No such comm target registered: jupyter.widget.control
+2026-09-08 11:15:56,760 - WARNING - No such comm: fec7912f-5ab7-405e-b145-65686311a54c
+2026-09-08 11:15:56,774 - DEBUG - Current comms: []
+2026-09-08 11:26:04,279 - DEBUG - Using selector: SelectSelector
+2026-09-08 11:26:04,284 - ERROR - No such comm target registered: jupyter.widget.control
+2026-09-08 11:26:04,307 - WARNING - No such comm: bf395111-f16a-4787-8788-658b7ba4641f
+2026-09-08 11:26:04,307 - DEBUG - Current comms: []
+2026-09-08 11:28:57,749 - DEBUG - Using selector: SelectSelector
+2026-09-08 11:28:57,785 - ERROR - No such comm target registered: jupyter.widget.control
+2026-09-08 11:28:57,797 - WARNING - No such comm: d441a128-dba3-41f8-af89-a1ba0bc24c80
+2026-09-08 11:28:57,799 - DEBUG - Current comms: []
+2026-09-08 11:50:34,630 - DEBUG - Using selector: SelectSelector
+2026-09-08 11:50:34,634 - ERROR - No such comm target registered: jupyter.widget.control
+2026-09-08 11:50:34,734 - WARNING - No such comm: 46ef117a-4653-455d-a448-4d280c7d921c
+2026-09-08 11:50:34,734 - DEBUG - Current comms: []
+2026-09-08 12:16:58,185 - ERROR - No such comm target registered: jupyter.widget.control
+2026-09-08 12:16:58,185 - DEBUG - Using selector: SelectSelector
+2026-09-08 12:16:58,191 - WARNING - No such comm: ba067206-61d9-420c-8d8a-ae038300419d
+2026-09-08 12:16:58,191 - DEBUG - Current comms: []
+2026-09-08 12:22:21,581 - DEBUG - Using selector: SelectSelector
+2026-09-08 12:22:21,583 - ERROR - No such comm target registered: jupyter.widget.control
+2026-09-08 12:22:21,595 - WARNING - No such comm: 1649f30e-1897-46c2-94b5-e356c635ec4f
+2026-09-08 12:22:21,595 - DEBUG - Current comms: []
+2026-09-08 13:00:28,661 - DEBUG - Using selector: SelectSelector
+2026-09-08 13:01:09,941 - ERROR - No such comm target registered: jupyter.widget.control
+2026-09-08 13:01:09,959 - WARNING - No such comm: 197b81ab-f979-48d4-892b-8ff13d15158a
+2026-09-08 13:01:09,959 - DEBUG - Current comms: []
+2026-09-08 13:22:47,118 - DEBUG - Using selector: SelectSelector
+2026-09-08 13:22:47,120 - ERROR - No such comm target registered: jupyter.widget.control
+2026-09-08 13:22:47,157 - WARNING - No such comm: f7bc1163-02b7-487f-8e10-7d82c069b5cd
+2026-09-08 13:22:47,157 - DEBUG - Current comms: []
+2026-09-08 13:50:20,543 - DEBUG - Using selector: SelectSelector
+2026-09-08 13:50:20,561 - ERROR - No such comm target registered: jupyter.widget.control
+2026-09-08 13:50:20,566 - WARNING - No such comm: 55b739a5-56c3-4d07-8f09-efb3c707bcad
+2026-09-08 13:50:20,566 - DEBUG - Current comms: []
+2026-09-08 14:14:02,706 - DEBUG - Using selector: SelectSelector
+2026-09-08 14:14:02,722 - ERROR - No such comm target registered: jupyter.widget.control
+2026-09-08 14:14:02,726 - WARNING - No such comm: fb235866-371b-4b31-9817-c657fa18c02e
+2026-09-08 14:14:02,731 - DEBUG - Current comms: []
+2026-09-08 14:31:01,284 - DEBUG - Using selector: SelectSelector
+2026-09-08 14:31:01,301 - ERROR - No such comm target registered: jupyter.widget.control
+2026-09-08 14:31:01,311 - WARNING - No such comm: 34f842d0-009c-4071-b3c1-a6edfb9d44ab
+2026-09-08 14:31:01,311 - DEBUG - Current comms: []
+2026-09-08 14:51:02,389 - DEBUG - Using selector: SelectSelector
+2026-09-08 14:51:02,411 - ERROR - No such comm target registered: jupyter.widget.control
+2026-09-08 14:51:02,426 - WARNING - No such comm: 72642572-68ab-41b8-b194-295ea320cd83
+2026-09-08 14:51:02,428 - DEBUG - Current comms: []
+2026-09-08 16:21:19,109 - ERROR - No such comm target registered: jupyter.widget.control
+2026-09-08 16:21:19,122 - DEBUG - Using selector: SelectSelector
+2026-09-08 16:21:19,124 - WARNING - No such comm: 1fb9b619-676d-4b0b-bb94-eeb982663f0c
+2026-09-08 16:21:19,124 - DEBUG - Current comms: []
+2026-09-08 18:13:14,940 - DEBUG - Using selector: SelectSelector
+2026-09-08 18:13:14,971 - ERROR - No such comm target registered: jupyter.widget.control
+2026-09-08 18:13:14,988 - WARNING - No such comm: 1b4b17b9-0a6c-404e-b904-516430daf7be
+2026-09-08 18:13:14,988 - DEBUG - Current comms: []

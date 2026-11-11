@@ -1,0 +1,8 @@
+Important precautions
+- Prefer pathlib for readable path manipulation in new Python programs.
+- Use os.walk() or Path.rglob() when nested directories must be examined.
+- Check whether a path exists before performing operations that require it.
+- Handle PermissionError and other OSError exceptions when processing files that may be inaccessible.
+- Be careful with shutil.move(), shutil.copytree(), and shutil.rmtree() because they can change or overwrite existing data.
+- Do not assume filenames or paths will use Windows backslashes; use Path or os.path.join() to construct paths portably.
+Learning outcome: After completing this module, MCA students should be able to create and manage directories, manipulate file paths, search for files by pattern, copy and move directory structures, and traverse file-system hierarchies to build practical file-management applications.

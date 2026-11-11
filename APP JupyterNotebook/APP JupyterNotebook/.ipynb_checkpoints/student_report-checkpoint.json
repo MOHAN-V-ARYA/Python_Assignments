@@ -1,0 +1,26 @@
+[
+    {
+        "RollNo": "101",
+        "Name": "Anu",
+        "Python_Marks": 90.0,
+        "DBMS_Marks": 80.0,
+        "Total": 170.0,
+        "Average": 85.0
+    },
+    {
+        "RollNo": "102",
+        "Name": "Ravi",
+        "Python_Marks": 85.0,
+        "DBMS_Marks": 90.0,
+        "Total": 175.0,
+        "Average": 87.5
+    },
+    {
+        "RollNo": "103",
+        "Name": "Meera",
+        "Python_Marks": 90,
+        "DBMS_Marks": 70.0,
+        "Total": 160.0,
+        "Average": 80.0
+    }
+]

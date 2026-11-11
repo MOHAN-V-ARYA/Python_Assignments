@@ -1,0 +1,13 @@
+{
+    "roll_no": 101,
+    "name": "Ananya",
+    "marks": {
+        "Python": 90,
+        "DBMS": 85
+    },
+    "skills": ["Python", "SQL", "Java"],
+    "address": {
+        "city": "Mysuru",
+        "state": "Karnataka"
+    }
+}
