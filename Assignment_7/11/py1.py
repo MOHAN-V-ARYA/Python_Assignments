@@ -1,4 +1,4 @@
-''' 1.	Single Number: Given a non-empty array of integers nums, every element appears twice except for one. Find that single one. You must implement a solution with a linear runtime complexity and use only constant extra space. 
+r''' 1.	Single Number: Given a non-empty array of integers nums, every element appears twice except for one. Find that single one. You must implement a solution with a linear runtime complexity and use only constant extra space. 
  
 Constraints: 
 •	1 <= nums.length <= 3 * 104 
@@ -26,7 +26,7 @@ Output: 1
 # nums = [4,4, -1,1, 2, 1, 2]
 # print(singleNumber(nums))
 
-''' 2.	Find Palindromes in a Given Range 
+r''' 2.	Find Palindromes in a Given Range 
 •	You are given two integers m and n representing a range. 
 •	Your task is to find and return all numbers within the range [m, n] that are palindromes. 
 •	A number is a palindrome if it reads the same forward and backward. 
@@ -71,7 +71,7 @@ All single-digit numbers are palindromes.
 # print(findPalindromes(m, n))
 
 
-''' 3. Regular Expression Matching 
+r''' 3. Regular Expression Matching 
 Given an input string s and a pattern p, implement regular expression matching with support for '.' and '*' where: 
 •	'.' Matches any single character. 
 •	'*' Matches zero or more of the preceding elements. 
@@ -122,7 +122,7 @@ Explanation:
 # print(isMatch("mississippi", "misisp*."))
 # print(isMatch("aa", "a"))
 
-''' 4. Decode Ways with Pattern Generation 
+r''' 4. Decode Ways with Pattern Generation 
 You have intercepted a secret message encoded as a string s containing only digits. 
 The message is decoded using the mapping: 
 	• 	"1" → 'A', "2" → 'B', …, "26" → 'Z'  
@@ -214,7 +214,7 @@ Explanation:
 
 # decode("226")
 
-'''5. 5.	Balanced Binary Tree 
+r'''5. 5.	Balanced Binary Tree 
 Given a binary tree, determine if it is height-balanced. 
  Constraints: 
 •	The number of nodes in the tree is in the range [0, 5000]. 
